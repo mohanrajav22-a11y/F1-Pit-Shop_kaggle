@@ -1,0 +1,90 @@
+{
+  "submission_number": 1,
+  "model_name": "CatBoostClassifier",
+  "model_parameters": {
+    "iterations": 600,
+    "depth": 8,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "eval_metric": "AUC",
+    "random_seed": 42,
+    "verbose": 100,
+    "allow_writing_files": false,
+    "task_type": "CPU",
+    "early_stopping_rounds": 50,
+    "use_best_model": true
+  },
+  "categorical_features": [
+    "Driver",
+    "Compound",
+    "Race"
+  ],
+  "numerical_features": [
+    "Year",
+    "PitStop",
+    "LapNumber",
+    "Stint",
+    "TyreLife",
+    "Position",
+    "LapTime (s)",
+    "LapTime_Delta",
+    "Cumulative_Degradation",
+    "RaceProgress",
+    "Position_Change"
+  ],
+  "training_rows": 351312,
+  "validation_rows": 87828,
+  "validation_strategy": "Stratified random 80/20 split, random_state=42",
+  "validation_roc_auc": 0.946936397272574,
+  "accuracy": 0.8976863870291935,
+  "precision": 0.7551695119018995,
+  "recall": 0.7188715953307393,
+  "f1_score": 0.7365736397748592,
+  "decision_threshold_for_label_metrics": 0.5,
+  "best_iteration": 599,
+  "trees_in_final_model": 600,
+  "top_features": [
+    {
+      "feature": "Year",
+      "importance": 46.749366825955846
+    },
+    {
+      "feature": "Stint",
+      "importance": 11.044650129342585
+    },
+    {
+      "feature": "TyreLife",
+      "importance": 9.797721665387334
+    },
+    {
+      "feature": "LapTime_Delta",
+      "importance": 5.574025341475564
+    },
+    {
+      "feature": "Race",
+      "importance": 4.7372377260424
+    },
+    {
+      "feature": "Compound",
+      "importance": 4.140003495577533
+    },
+    {
+      "feature": "RaceProgress",
+      "importance": 4.120536653167111
+    },
+    {
+      "feature": "LapNumber",
+      "importance": 2.5079578904198994
+    },
+    {
+      "feature": "LapTime (s)",
+      "importance": 2.0884254180491912
+    },
+    {
+      "feature": "Cumulative_Degradation",
+      "importance": 2.085223591244211
+    }
+  ],
+  "submission_file": "submissions/submission_01.csv",
+  "training_date": "2026-12-01T13:31:04"
+}
