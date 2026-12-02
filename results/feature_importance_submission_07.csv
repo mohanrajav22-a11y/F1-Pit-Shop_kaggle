@@ -1,0 +1,21 @@
+rank,original_feature,original_importance,engineered_feature,engineered_importance,is_new_engineered
+1,Stint,0.08331425,Is_2023,0.35010618,True
+2,Compound_SOFT,0.05423542,Stint,0.09292194,False
+3,Year,0.05233316,Compound_Stint_MEDIUM_1,0.076683186,True
+4,Race_São Paulo Grand Prix,0.034146797,Race_Compound_Australian Grand Prix_INTERMEDIATE,0.015399979,True
+5,Position_Change,0.023854604,Compound_SOFT,0.014476696,False
+6,TyreLife,0.017548425,Compound_Stint_INTERMEDIATE_4,0.014192542,True
+7,Driver_ALO,0.013664743,TyreLife_frac_Lap,0.010730657,True
+8,Race_Mexico City Grand Prix,0.013094862,TyreLife_per_Stint,0.009253247,True
+9,Race_Spanish Grand Prix,0.012521845,Compound_INTERMEDIATE,0.0084554,False
+10,Compound_HARD,0.012281683,Compound_Stint_INTERMEDIATE_1,0.007742151,True
+11,LapNumber,0.011002423,Race_São Paulo Grand Prix,0.0076289456,False
+12,Compound_MEDIUM,0.01074077,TyreLife_log1p,0.007329995,True
+13,Race_Monaco Grand Prix,0.010481281,Est_Total_Laps,0.0060112327,True
+14,Race_Azerbaijan Grand Prix,0.010373016,Compound_Stint_HARD_3,0.00596979,True
+15,Driver_STR,0.009874907,Race_Mexico City Grand Prix,0.0058378433,False
+16,Race_Pre-Season Testing,0.008987434,Race_Compound_Canadian Grand Prix_INTERMEDIATE,0.005288374,True
+17,PitStop,0.008925207,TyreLife,0.0048799156,False
+18,Race_British Grand Prix,0.008725252,Race_Azerbaijan Grand Prix,0.004867509,False
+19,Race_Bahrain Grand Prix,0.008243514,Race_Compound_São Paulo Grand Prix_INTERMEDIATE,0.004766641,True
+20,Race_Miami Grand Prix,0.008204648,Race_Compound_Miami Grand Prix_HARD,0.004428589,True

@@ -1,0 +1,132 @@
+{
+  "submission_number": 3,
+  "model_name": "RandomForestClassifier",
+  "model_parameters": {
+    "n_estimators": 150,
+    "max_depth": null,
+    "min_samples_split": 5,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "random_state": 42,
+    "n_jobs": 4,
+    "numeric_imputer": "median",
+    "categorical_imputer": "most_frequent",
+    "categorical_encoder": "OneHotEncoder(handle_unknown='ignore')"
+  },
+  "numerical_features": [
+    "Year",
+    "PitStop",
+    "LapNumber",
+    "Stint",
+    "TyreLife",
+    "Position",
+    "LapTime (s)",
+    "LapTime_Delta",
+    "Cumulative_Degradation",
+    "RaceProgress",
+    "Position_Change"
+  ],
+  "categorical_features": [
+    "Driver",
+    "Compound",
+    "Race"
+  ],
+  "training_rows": 351312,
+  "validation_rows": 87828,
+  "final_training_rows": 439140,
+  "validation_roc_auc": 0.9364556805947146,
+  "accuracy": 0.8616500432663843,
+  "precision": 0.6049178389880601,
+  "recall": 0.8784046692607004,
+  "f1_score": 0.716449256761487,
+  "decision_threshold_for_label_metrics": 0.5,
+  "validation_strategy": "Stratified random 80/20 split, random_state=42",
+  "validation_fit_seconds": 464.49,
+  "final_fit_seconds": 637.17,
+  "training_date": "2026-12-01T22:40:21",
+  "submission_file": "submissions/submission_03.csv",
+  "model_file": "models/random_forest_submission_03.joblib",
+  "top_features": [
+    {
+      "feature": "Year",
+      "importance": 0.13495572468809214
+    },
+    {
+      "feature": "Stint",
+      "importance": 0.12428606764618254
+    },
+    {
+      "feature": "LapTime_Delta",
+      "importance": 0.08653589672447852
+    },
+    {
+      "feature": "TyreLife",
+      "importance": 0.08193776398600847
+    },
+    {
+      "feature": "RaceProgress",
+      "importance": 0.07392510530752484
+    },
+    {
+      "feature": "LapNumber",
+      "importance": 0.0685288043297868
+    },
+    {
+      "feature": "Cumulative_Degradation",
+      "importance": 0.05411136634183325
+    },
+    {
+      "feature": "Position_Change",
+      "importance": 0.051043420472561545
+    },
+    {
+      "feature": "Compound_MEDIUM",
+      "importance": 0.04779903737715824
+    },
+    {
+      "feature": "Compound_HARD",
+      "importance": 0.03920124493205638
+    },
+    {
+      "feature": "LapTime (s)",
+      "importance": 0.034320484036751996
+    },
+    {
+      "feature": "Position",
+      "importance": 0.01570018516945712
+    },
+    {
+      "feature": "Compound_SOFT",
+      "importance": 0.013604443299749282
+    },
+    {
+      "feature": "PitStop",
+      "importance": 0.00871151765233495
+    },
+    {
+      "feature": "Race_Spanish Grand Prix",
+      "importance": 0.007844934074400482
+    },
+    {
+      "feature": "Race_Bahrain Grand Prix",
+      "importance": 0.007379905774346032
+    },
+    {
+      "feature": "Race_Mexico City Grand Prix",
+      "importance": 0.0067010766010425354
+    },
+    {
+      "feature": "Race_Monaco Grand Prix",
+      "importance": 0.006227196379235784
+    },
+    {
+      "feature": "Race_S\u00e3o Paulo Grand Prix",
+      "importance": 0.005889464696362924
+    },
+    {
+      "feature": "Race_Pre-Season Testing",
+      "importance": 0.004289772816183581
+    }
+  ]
+}

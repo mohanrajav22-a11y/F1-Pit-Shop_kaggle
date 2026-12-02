@@ -1,0 +1,204 @@
+{
+  "submission_number": 10,
+  "selected_model_name": "Final Optimized Logit-Blend Ensemble (XGB_GPU_d9_lr025_mcw25 [0.68] + LGBM_Tuned [0.32])",
+  "model_name": "Final Optimized Logit-Blend Ensemble (XGB_GPU_d9_lr025_mcw25 [0.68] + LGBM_Tuned [0.32])",
+  "model_parameters": {
+    "xgboost": {
+      "n_estimators": 703,
+      "max_depth": 9,
+      "max_bin": 128,
+      "learning_rate": 0.025,
+      "subsample": 0.8,
+      "colsample_bytree": 0.65,
+      "min_child_weight": 25,
+      "reg_alpha": 1.5,
+      "reg_lambda": 12.0,
+      "objective": "binary:logistic",
+      "eval_metric": "auc",
+      "tree_method": "hist",
+      "device": "cuda",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "lightgbm": {
+      "n_estimators": 614,
+      "learning_rate": 0.03,
+      "max_depth": -1,
+      "num_leaves": 63,
+      "min_child_samples": 50,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.75,
+      "reg_alpha": 0.5,
+      "reg_lambda": 5.0,
+      "objective": "binary",
+      "metric": "auc",
+      "device": "cpu",
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbosity": -1
+    },
+    "blend_method": "Logit Blend (nested OOF weights)",
+    "blend_weights_xgb_lgb": [
+      0.68,
+      0.32
+    ]
+  },
+  "optimization_search_results": [
+    {
+      "Candidate": "XGB_GPU_d6_lr05_mcw5",
+      "Device": "GPU (CUDA via NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+      "Race_5Fold_OOF_AUC": 0.9322148017942237,
+      "Temporal_2025_AUC": 0.9037221553005665,
+      "Mean_Best_Trees": 421,
+      "OOF_Fit_Seconds": 21.8
+    },
+    {
+      "Candidate": "XGB_GPU_d7_lr03_mcw10",
+      "Device": "GPU (CUDA via NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+      "Race_5Fold_OOF_AUC": 0.9328537269503092,
+      "Temporal_2025_AUC": 0.9042283543357348,
+      "Mean_Best_Trees": 633,
+      "OOF_Fit_Seconds": 32.46
+    },
+    {
+      "Candidate": "XGB_GPU_d8_lr025_mcw20",
+      "Device": "GPU (CUDA via NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+      "Race_5Fold_OOF_AUC": 0.9335147835708535,
+      "Temporal_2025_AUC": 0.9049570048216619,
+      "Mean_Best_Trees": 659,
+      "OOF_Fit_Seconds": 37.38
+    },
+    {
+      "Candidate": "XGB_GPU_d9_lr025_mcw25",
+      "Device": "GPU (CUDA via NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+      "Race_5Fold_OOF_AUC": 0.9339316539983918,
+      "Temporal_2025_AUC": 0.9047605222022881,
+      "Mean_Best_Trees": 703,
+      "OOF_Fit_Seconds": 43.34
+    },
+    {
+      "Candidate": "LGBM_Tuned_leaves63_lr03",
+      "Device": "CPU (n_jobs=-1; PyPI Windows wheel lacks CUDA/OpenCL build)",
+      "Race_5Fold_OOF_AUC": 0.9336145964410767,
+      "Temporal_2025_AUC": 0.9055059086065411,
+      "Mean_Best_Trees": 614,
+      "OOF_Fit_Seconds": 92.38
+    },
+    {
+      "Candidate": "LogitBlend (XGB_GPU_d9_lr025_mcw25 0.68 + LGBM 0.32)",
+      "Device": "GPU (CUDA via NVIDIA GeForce RTX 3050 6GB Laptop GPU) + CPU (n_jobs=-1; PyPI Windows wheel lacks CUDA/OpenCL build)",
+      "Race_5Fold_OOF_AUC": 0.9339623383972672,
+      "Temporal_2025_AUC": 0.9052510922779005,
+      "Mean_Best_Trees": 1317,
+      "OOF_Fit_Seconds": 135.72
+    }
+  ],
+  "validation_strategy": "Primary: 5-Fold Race-Based GroupKFold OOF (104 Year_Race groups) + Temporal (2022-2024 -> 2025); Stratified Random 80/20 also reported for reference",
+  "validation_metrics": {
+    "race_5fold_oof": {
+      "roc_auc": 0.9339623383972672,
+      "accuracy": 0.8836384752015303,
+      "precision": 0.7148287622566435,
+      "recall": 0.6908023483365949,
+      "f1_score": 0.7026102138804016
+    },
+    "temporal_2025": {
+      "roc_auc": 0.9052510922779005,
+      "accuracy": 0.8402049647985876,
+      "precision": 0.7361269789456504,
+      "recall": 0.6829055946703005,
+      "f1_score": 0.7085182421552841
+    },
+    "random_80_20_reference": {
+      "roc_auc": 0.9500628884823518,
+      "accuracy": 0.8996333743225395,
+      "precision": 0.7542119166422072,
+      "recall": 0.7351796749828337,
+      "f1_score": 0.7445741937353307
+    }
+  },
+  "previous_best_model_metrics": {
+    "best_individual_random_split": {
+      "submission": 7,
+      "model": "XGBoost GPU FE",
+      "roc_auc": 0.9495178112099987
+    },
+    "best_previous_race_oof_ensemble": {
+      "submission": 9,
+      "model": "GPU-Accelerated Ensemble (Probability Blending (Logit Blend))",
+      "roc_auc": 0.9327212020958192
+    }
+  },
+  "final_model_metrics": {
+    "roc_auc": 0.9339623383972672,
+    "accuracy": 0.8836384752015303,
+    "precision": 0.7148287622566435,
+    "recall": 0.6908023483365949,
+    "f1_score": 0.7026102138804016
+  },
+  "validation_roc_auc": 0.9339623383972672,
+  "accuracy": 0.8836384752015303,
+  "precision": 0.7148287622566435,
+  "recall": 0.6908023483365949,
+  "f1_score": 0.7026102138804016,
+  "gpu_device_information": {
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "vram_total": "6144 MiB",
+    "driver_version": "621.24",
+    "peak_vram_observed": "207 MiB / 6144 MiB",
+    "xgboost_device": "GPU (CUDA via NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+    "lightgbm_device": "CPU (n_jobs=-1; PyPI Windows wheel lacks CUDA/OpenCL build)",
+    "lightgbm_gpu_limitation": "LightGBMError: CUDA Tree Learner was not enabled in this build.\nPlease recompile with CMake option -DUSE_CUDA=1 (NVIDIA GPUs) or -DUSE_ROCM=1 (AMD GPUs)"
+  },
+  "feature_engineering_details": {
+    "total_features": 25,
+    "numerical_features": [
+      "Year",
+      "PitStop",
+      "LapNumber",
+      "Stint",
+      "TyreLife",
+      "Position",
+      "LapTime (s)",
+      "LapTime_Delta",
+      "Cumulative_Degradation",
+      "Position_Change",
+      "TyreLife_sq",
+      "TyreLife_log1p",
+      "TyreLife_per_Stint",
+      "TyreLife_frac_Lap",
+      "Deg_per_TyreLap",
+      "Abs_Position_Change",
+      "Abs_LapTime_Delta",
+      "LapTime_Delta_Ratio",
+      "Deg_x_TyreLife",
+      "Is_2023"
+    ],
+    "categorical_features": [
+      "Driver",
+      "Compound",
+      "Race",
+      "Compound_Stint",
+      "Race_Compound"
+    ],
+    "excluded_features": [
+      "RaceProgress"
+    ]
+  },
+  "leakage_audit_findings": {
+    "future_lap_info_detected": false,
+    "pitstop_meaning": "Current-lap pit stop indicator (0/1), corr=0.0486 with PitNextLap; available at end of lap t.",
+    "cumulative_degradation_audit": "Backward/cumulative telemetry up to lap t (corr=-0.1674); safe at end of lap t.",
+    "race_progress_decision": "Excluded RaceProgress (implied total race laps LapNumber/RaceProgress varies within-race across ~82.5 unique values/race).",
+    "cross_row_rolling_decision": "Excluded cross-row rolling/lag features because 35,674/37,038 (Year,Race,Driver) keys overlap across train and test.",
+    "year_2023_decision": "Retained 2023 rows unmodified (136,147 train rows, 0.96% pos rate; 58,160 test rows = 30.9% of test.csv) and added Is_2023 regime indicator.",
+    "preprocessing_leakage_control": "SimpleImputer and OneHotEncoder fitted strictly inside each training fold."
+  },
+  "training_time_seconds": 25.52,
+  "inference_time_seconds": 4.22,
+  "validation_fit_seconds": 135.72,
+  "training_date": "2026-12-02T14:12:11",
+  "final_submission_path": "submissions/final_submission.csv",
+  "final_model_dir": "models/final_model"
+}

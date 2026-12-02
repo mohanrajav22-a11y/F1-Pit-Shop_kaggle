@@ -1,0 +1,76 @@
+{
+  "selected_ensemble_method": "Probability Blending (Logit Blend)",
+  "selected_weights_cb_xgb_lgb": [
+    0.05,
+    0.6185,
+    0.3315
+  ],
+  "consensus_blend_weights_cb_xgb_lgb": [
+    0.05,
+    0.6185,
+    0.3315
+  ],
+  "features": [
+    "Driver",
+    "Compound",
+    "Race",
+    "Year",
+    "PitStop",
+    "LapNumber",
+    "Stint",
+    "TyreLife",
+    "Position",
+    "LapTime (s)",
+    "LapTime_Delta",
+    "Cumulative_Degradation",
+    "Position_Change",
+    "TyreLife_sq",
+    "TyreLife_log1p",
+    "TyreLife_per_Stint",
+    "TyreLife_frac_Lap",
+    "Deg_per_TyreLap",
+    "Abs_Position_Change",
+    "Abs_LapTime_Delta",
+    "LapTime_Delta_Ratio",
+    "Deg_x_TyreLife",
+    "Is_2023",
+    "Compound_Stint",
+    "Race_Compound"
+  ],
+  "numerical_features": [
+    "Year",
+    "PitStop",
+    "LapNumber",
+    "Stint",
+    "TyreLife",
+    "Position",
+    "LapTime (s)",
+    "LapTime_Delta",
+    "Cumulative_Degradation",
+    "Position_Change",
+    "TyreLife_sq",
+    "TyreLife_log1p",
+    "TyreLife_per_Stint",
+    "TyreLife_frac_Lap",
+    "Deg_per_TyreLap",
+    "Abs_Position_Change",
+    "Abs_LapTime_Delta",
+    "LapTime_Delta_Ratio",
+    "Deg_x_TyreLife",
+    "Is_2023"
+  ],
+  "categorical_features": [
+    "Driver",
+    "Compound",
+    "Race",
+    "Compound_Stint",
+    "Race_Compound"
+  ],
+  "artifacts": {
+    "catboost_model": "models/submission_09/catboost_gpu.cbm",
+    "xgboost_model": "models/submission_09/xgboost_gpu.json",
+    "lightgbm_model": "models/submission_09/lightgbm_cpu.joblib",
+    "ohe_preprocessor": "models/submission_09/ohe_preprocessor.joblib",
+    "stacking_meta_model": "models/submission_09/stacking_meta_model.joblib"
+  }
+}

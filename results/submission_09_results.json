@@ -1,0 +1,112 @@
+{
+  "submission_number": 9,
+  "model_name": "GPU-Accelerated Ensemble (Probability Blending (Logit Blend))",
+  "selected_base_models": [
+    "CatBoostClassifier",
+    "XGBClassifier",
+    "LGBMClassifier"
+  ],
+  "excluded_models": {
+    "LogisticRegression (Sub 02)": "Excluded due to much lower validation ROC-AUC (0.85541).",
+    "RandomForestClassifier (Sub 03)": "Excluded due to lower validation ROC-AUC (0.93646) and heavy CPU cost."
+  },
+  "model_hyperparameters": {
+    "CatBoostClassifier": {
+      "iterations": 1200,
+      "depth": 8,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 7.0,
+      "random_strength": 1.0,
+      "border_count": 128,
+      "loss_function": "Logloss",
+      "eval_metric": "AUC",
+      "task_type": "GPU",
+      "random_seed": 42,
+      "allow_writing_files": false,
+      "verbose": false,
+      "final_iterations": 394
+    },
+    "XGBClassifier": {
+      "n_estimators": 800,
+      "max_depth": 6,
+      "max_bin": 128,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5,
+      "reg_alpha": 0.1,
+      "reg_lambda": 2.0,
+      "objective": "binary:logistic",
+      "eval_metric": "auc",
+      "tree_method": "hist",
+      "device": "cuda",
+      "random_state": 42,
+      "n_jobs": -1,
+      "final_n_estimators": 416
+    },
+    "LGBMClassifier": {
+      "n_estimators": 1000,
+      "learning_rate": 0.05,
+      "max_depth": -1,
+      "num_leaves": 31,
+      "min_child_samples": 30,
+      "subsample": 0.85,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.85,
+      "reg_alpha": 0.1,
+      "reg_lambda": 2.0,
+      "objective": "binary",
+      "metric": "auc",
+      "device": "cpu",
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbosity": -1,
+      "final_n_estimators": 364
+    }
+  },
+  "device_used_by_each_model": {
+    "CatBoostClassifier": "GPU (CUDA via NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+    "XGBClassifier": "GPU (CUDA via NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+    "LGBMClassifier": "CPU (n_jobs=-1; PyPI wheel lacks GPU/CUDA build)"
+  },
+  "lightgbm_gpu_limitation": "LightGBMError: CUDA Tree Learner was not enabled in this build.\nPlease recompile with CMake option -DUSE_CUDA=1 (NVIDIA GPUs) or -DUSE_ROCM=1 (AMD GPUs)",
+  "validation_strategy": "5-Fold Race-Based GroupKFold (Year_Race, 104 races) for leakage-free OOF + nested OOF blending/stacking; VotingClassifier also verified on Race GroupShuffleSplit 80/20",
+  "individual_model_oof_roc_auc": {
+    "CatBoostClassifier": 0.9087186979454195,
+    "XGBClassifier": 0.9321919655289542,
+    "LGBMClassifier": 0.931877405364592
+  },
+  "ensemble_oof_roc_auc_scores": {
+    "Probability Blending (Logit Blend)": 0.9327212020958192,
+    "Weighted Averaging (Nested Opt (0.05, 0.6185, 0.3315))": 0.9320283750256384,
+    "Simple Averaging (Equal)": 0.928616973584864,
+    "Stacking (Logistic Regression Meta)": 0.928185778378127,
+    "Weighted Averaging (40/35/25)": 0.9275725214113572
+  },
+  "voting_classifier_groupshufflesplit_roc_auc": 0.9370461783410348,
+  "validation_roc_auc": 0.9327212020958192,
+  "best_single_model_roc_auc": 0.9321919655289542,
+  "improved_over_best_single_model": true,
+  "accuracy": 0.882786810584324,
+  "precision": 0.7143556436400105,
+  "recall": 0.6847369565466177,
+  "f1_score": 0.699232787383355,
+  "selected_ensemble_method": "Probability Blending (Logit Blend)",
+  "selected_ensemble_weights": [
+    0.05,
+    0.6185,
+    0.3315
+  ],
+  "training_times_seconds": {
+    "catboost_5fold_oof_seconds": 223.06,
+    "xgboost_5fold_oof_seconds": 21.29,
+    "lightgbm_5fold_oof_seconds": 34.75,
+    "voting_groupshufflesplit_seconds": 48.59,
+    "final_catboost_full_seconds": 47.6,
+    "final_xgboost_full_seconds": 4.43,
+    "final_lightgbm_full_seconds": 6.52
+  },
+  "training_date": "2026-12-02T13:43:42",
+  "submission_file": "submissions/submission_09.csv",
+  "ensemble_artifacts_dir": "models/submission_09"
+}

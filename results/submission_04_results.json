@@ -1,0 +1,144 @@
+{
+  "submission_number": 4,
+  "model_name": "XGBClassifier",
+  "xgboost_version": "3.4.1",
+  "model_parameters": {
+    "n_estimators": 799,
+    "max_depth": 7,
+    "learning_rate": 0.05,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "min_child_weight": 3,
+    "reg_alpha": 0.1,
+    "reg_lambda": 2,
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "random_state": 42,
+    "n_jobs": -1,
+    "tree_method": "hist",
+    "device": "cpu",
+    "scale_pos_weight": 4.025577642736979,
+    "early_stopping_rounds_validation": 50,
+    "best_iteration_validation": 798,
+    "validation_scale_pos_weight": 4.025563264430298,
+    "numeric_imputer": "median",
+    "categorical_imputer": "most_frequent",
+    "categorical_encoder": "OneHotEncoder(handle_unknown='ignore')"
+  },
+  "scale_pos_weight": 4.025577642736979,
+  "numerical_features": [
+    "Year",
+    "PitStop",
+    "LapNumber",
+    "Stint",
+    "TyreLife",
+    "Position",
+    "LapTime (s)",
+    "LapTime_Delta",
+    "Cumulative_Degradation",
+    "RaceProgress",
+    "Position_Change"
+  ],
+  "categorical_features": [
+    "Driver",
+    "Compound",
+    "Race"
+  ],
+  "training_rows": 351312,
+  "validation_rows": 87828,
+  "final_training_rows": 439140,
+  "validation_roc_auc": 0.9477698805673547,
+  "accuracy": 0.8710547889055882,
+  "precision": 0.6208115645991279,
+  "recall": 0.9043259327077134,
+  "f1_score": 0.7362168960939137,
+  "decision_threshold_for_label_metrics": 0.5,
+  "validation_strategy": "Stratified random 80/20 split, random_state=42",
+  "validation_fit_seconds": 400.58,
+  "final_fit_seconds": 23.76,
+  "training_date": "2026-12-02T09:55:52",
+  "submission_file": "submissions/submission_04.csv",
+  "model_file": "models/xgboost_submission_04.joblib",
+  "top_features": [
+    {
+      "feature": "Stint",
+      "importance": 0.08731073886156082
+    },
+    {
+      "feature": "Year",
+      "importance": 0.043517954647541046
+    },
+    {
+      "feature": "Compound_SOFT",
+      "importance": 0.03705964237451553
+    },
+    {
+      "feature": "Race_S\u00e3o Paulo Grand Prix",
+      "importance": 0.02075759321451187
+    },
+    {
+      "feature": "Position_Change",
+      "importance": 0.01613745093345642
+    },
+    {
+      "feature": "TyreLife",
+      "importance": 0.013597631826996803
+    },
+    {
+      "feature": "Compound_MEDIUM",
+      "importance": 0.011422536335885525
+    },
+    {
+      "feature": "Race_Azerbaijan Grand Prix",
+      "importance": 0.008993090130388737
+    },
+    {
+      "feature": "Driver_ALO",
+      "importance": 0.008335995487868786
+    },
+    {
+      "feature": "Race_Mexico City Grand Prix",
+      "importance": 0.008159342221915722
+    },
+    {
+      "feature": "Race_Canadian Grand Prix",
+      "importance": 0.008003340102732182
+    },
+    {
+      "feature": "Race_Monaco Grand Prix",
+      "importance": 0.007815114222466946
+    },
+    {
+      "feature": "Race_Pre-Season Testing",
+      "importance": 0.007063965778797865
+    },
+    {
+      "feature": "Race_Miami Grand Prix",
+      "importance": 0.006833639927208424
+    },
+    {
+      "feature": "Race_Dutch Grand Prix",
+      "importance": 0.00660542119294405
+    },
+    {
+      "feature": "Race_Chinese Grand Prix",
+      "importance": 0.006577561143785715
+    },
+    {
+      "feature": "PitStop",
+      "importance": 0.006382152438163757
+    },
+    {
+      "feature": "Driver_STR",
+      "importance": 0.006294105667620897
+    },
+    {
+      "feature": "Race_Saudi Arabian Grand Prix",
+      "importance": 0.005941238719969988
+    },
+    {
+      "feature": "Compound_INTERMEDIATE",
+      "importance": 0.005862222984433174
+    }
+  ]
+}

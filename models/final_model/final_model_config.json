@@ -1,0 +1,40 @@
+{
+  "selected_model_name": "Final Optimized Logit-Blend Ensemble (XGB_GPU_d9_lr025_mcw25 [0.68] + LGBM_Tuned [0.32])",
+  "selected_type": "ensemble",
+  "weights_xgb_lgb": [
+    0.68,
+    0.32
+  ],
+  "features": [
+    "Driver",
+    "Compound",
+    "Race",
+    "Year",
+    "PitStop",
+    "LapNumber",
+    "Stint",
+    "TyreLife",
+    "Position",
+    "LapTime (s)",
+    "LapTime_Delta",
+    "Cumulative_Degradation",
+    "Position_Change",
+    "TyreLife_sq",
+    "TyreLife_log1p",
+    "TyreLife_per_Stint",
+    "TyreLife_frac_Lap",
+    "Deg_per_TyreLap",
+    "Abs_Position_Change",
+    "Abs_LapTime_Delta",
+    "LapTime_Delta_Ratio",
+    "Deg_x_TyreLife",
+    "Is_2023",
+    "Compound_Stint",
+    "Race_Compound"
+  ],
+  "artifacts": {
+    "xgboost_gpu_model": "models/final_model/xgboost_gpu_final.json",
+    "ohe_preprocessor": "models/final_model/ohe_preprocessor.joblib",
+    "lightgbm_model": "models/final_model/lightgbm_final.joblib"
+  }
+}

@@ -1,0 +1,21 @@
+feature,transformed_feature,importance
+Stint,num__Stint,0.08731074
+Year,num__Year,0.043517955
+Compound_SOFT,cat__Compound_SOFT,0.037059642
+Race_São Paulo Grand Prix,cat__Race_São Paulo Grand Prix,0.020757593
+Position_Change,num__Position_Change,0.016137451
+TyreLife,num__TyreLife,0.013597632
+Compound_MEDIUM,cat__Compound_MEDIUM,0.011422536
+Race_Azerbaijan Grand Prix,cat__Race_Azerbaijan Grand Prix,0.00899309
+Driver_ALO,cat__Driver_ALO,0.0083359955
+Race_Mexico City Grand Prix,cat__Race_Mexico City Grand Prix,0.008159342
+Race_Canadian Grand Prix,cat__Race_Canadian Grand Prix,0.00800334
+Race_Monaco Grand Prix,cat__Race_Monaco Grand Prix,0.007815114
+Race_Pre-Season Testing,cat__Race_Pre-Season Testing,0.007063966
+Race_Miami Grand Prix,cat__Race_Miami Grand Prix,0.00683364
+Race_Dutch Grand Prix,cat__Race_Dutch Grand Prix,0.006605421
+Race_Chinese Grand Prix,cat__Race_Chinese Grand Prix,0.006577561
+PitStop,num__PitStop,0.0063821524
+Driver_STR,cat__Driver_STR,0.0062941057
+Race_Saudi Arabian Grand Prix,cat__Race_Saudi Arabian Grand Prix,0.0059412387
+Compound_INTERMEDIATE,cat__Compound_INTERMEDIATE,0.005862223

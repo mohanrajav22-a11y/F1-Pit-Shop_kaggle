@@ -1,0 +1,187 @@
+{
+  "submission_number": 5,
+  "model_name": "LGBMClassifier",
+  "lightgbm_version": "4.7.0",
+  "model_parameters": {
+    "n_estimators": 1000,
+    "learning_rate": 0.05,
+    "max_depth": -1,
+    "num_leaves": 31,
+    "min_child_samples": 30,
+    "subsample": 0.85,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.85,
+    "reg_alpha": 0.1,
+    "reg_lambda": 2.0,
+    "objective": "binary",
+    "metric": "auc",
+    "device": "cpu",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1,
+    "scale_pos_weight": 4.025577642736979,
+    "early_stopping_rounds_validation": 50,
+    "best_iteration_validation": 1000,
+    "validation_scale_pos_weight": 4.025563264430298,
+    "numeric_imputer": "median",
+    "categorical_imputer": "most_frequent",
+    "categorical_encoder": "OneHotEncoder(handle_unknown='ignore')"
+  },
+  "class_imbalance_strategy": "Single correction: scale_pos_weight = neg_count / pos_count computed from training labels",
+  "scale_pos_weight": 4.025577642736979,
+  "numerical_features": [
+    "Year",
+    "PitStop",
+    "LapNumber",
+    "Stint",
+    "TyreLife",
+    "Position",
+    "LapTime (s)",
+    "LapTime_Delta",
+    "Cumulative_Degradation",
+    "RaceProgress",
+    "Position_Change"
+  ],
+  "categorical_features": [
+    "Driver",
+    "Compound",
+    "Race"
+  ],
+  "training_rows": 351312,
+  "validation_rows": 87828,
+  "final_training_rows": 439140,
+  "validation_roc_auc": 0.947905662480916,
+  "accuracy": 0.8697681832672952,
+  "precision": 0.6172336129232681,
+  "recall": 0.9095330739299611,
+  "f1_score": 0.7354029795502914,
+  "decision_threshold_for_label_metrics": 0.5,
+  "validation_strategy": "Stratified random 80/20 split, random_state=42",
+  "validation_fit_seconds": 13.64,
+  "final_fit_seconds": 11.04,
+  "training_date": "2026-12-02T10:07:56",
+  "submission_file": "submissions/submission_05.csv",
+  "model_file": "models/lightgbm_submission_05.joblib",
+  "top_features": [
+    {
+      "feature": "Year",
+      "gain_importance": 1140655.8188259602,
+      "gain_share": 0.27718205898789855,
+      "split_importance": 1366
+    },
+    {
+      "feature": "Stint",
+      "gain_importance": 1000345.0326685905,
+      "gain_share": 0.2430862064411239,
+      "split_importance": 1045
+    },
+    {
+      "feature": "TyreLife",
+      "gain_importance": 476377.53746652603,
+      "gain_share": 0.11576086713559604,
+      "split_importance": 2333
+    },
+    {
+      "feature": "RaceProgress",
+      "gain_importance": 239368.53761720657,
+      "gain_share": 0.05816712019402144,
+      "split_importance": 2890
+    },
+    {
+      "feature": "LapTime_Delta",
+      "gain_importance": 213469.5011203289,
+      "gain_share": 0.051873593133951616,
+      "split_importance": 3006
+    },
+    {
+      "feature": "Compound_SOFT",
+      "gain_importance": 156672.6504802704,
+      "gain_share": 0.03807182423521107,
+      "split_importance": 195
+    },
+    {
+      "feature": "LapNumber",
+      "gain_importance": 141396.19197320938,
+      "gain_share": 0.03435960872449842,
+      "split_importance": 1640
+    },
+    {
+      "feature": "Cumulative_Degradation",
+      "gain_importance": 98369.78240799904,
+      "gain_share": 0.02390408954219432,
+      "split_importance": 3465
+    },
+    {
+      "feature": "Position_Change",
+      "gain_importance": 95225.15604448318,
+      "gain_share": 0.02313993790609072,
+      "split_importance": 1646
+    },
+    {
+      "feature": "LapTime (s)",
+      "gain_importance": 75309.94829368591,
+      "gain_share": 0.018300495369235524,
+      "split_importance": 3047
+    },
+    {
+      "feature": "Position",
+      "gain_importance": 65247.23301410675,
+      "gain_share": 0.015855231781246662,
+      "split_importance": 1947
+    },
+    {
+      "feature": "Race_S\u00e3o Paulo Grand Prix",
+      "gain_importance": 48966.469185352325,
+      "gain_share": 0.01189896770450293,
+      "split_importance": 159
+    },
+    {
+      "feature": "Compound_HARD",
+      "gain_importance": 44860.23027563095,
+      "gain_share": 0.010901141947681488,
+      "split_importance": 248
+    },
+    {
+      "feature": "Compound_MEDIUM",
+      "gain_importance": 33222.371876716614,
+      "gain_share": 0.008073114860123297,
+      "split_importance": 364
+    },
+    {
+      "feature": "PitStop",
+      "gain_importance": 32803.454755306244,
+      "gain_share": 0.007971317009850352,
+      "split_importance": 347
+    },
+    {
+      "feature": "Race_Mexico City Grand Prix",
+      "gain_importance": 21653.87292432785,
+      "gain_share": 0.005261942281945514,
+      "split_importance": 176
+    },
+    {
+      "feature": "Race_Dutch Grand Prix",
+      "gain_importance": 14830.529011249542,
+      "gain_share": 0.0036038535896384407,
+      "split_importance": 149
+    },
+    {
+      "feature": "Race_Pre-Season Testing",
+      "gain_importance": 12802.622289657593,
+      "gain_share": 0.003111067464981832,
+      "split_importance": 189
+    },
+    {
+      "feature": "Race_Azerbaijan Grand Prix",
+      "gain_importance": 12752.526458740234,
+      "gain_share": 0.0030988940597081226,
+      "split_importance": 103
+    },
+    {
+      "feature": "Race_Miami Grand Prix",
+      "gain_importance": 11308.448974132538,
+      "gain_share": 0.0027479798190447,
+      "split_importance": 148
+    }
+  ]
+}

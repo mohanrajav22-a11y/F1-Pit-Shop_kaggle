@@ -1,0 +1,15 @@
+feature,dtype_group,prediction_time_availability,future_or_target_leakage_risk,included_in_set_A_verified_safe,included_in_set_B_existing,audit_reasoning
+Driver,Categorical,Available pre-race/current lap,No,True,True,"Driver identifier; safe, though Driver IDs may not generalize across unseen drivers."
+Compound,Categorical,Available at current lap,No,True,True,Current tyre compound on car; safe.
+Race,Categorical,Available pre-race,No,True,True,Grand Prix venue; safe (note: does not uniquely identify year without Year).
+Year,Numerical,Available pre-race,No (season regime proxy),True,True,"Season year; safe for 2022-2025 split, but causes regime shift on unseen future seasons."
+PitStop,Numerical (0/1),End of current lap t,No (corr=0.0486),True,True,"Indicates stop on current lap t, not t+1; safe at end of lap t (unavailable mid-lap)."
+LapNumber,Numerical,Available at current lap t,No,True,True,Current lap counter; safe.
+Stint,Numerical,Available at current lap t,No,True,True,Current stint index; safe.
+TyreLife,Numerical,Available at current lap t,No,True,True,Laps driven on current tyre set; safe.
+Position,Numerical,End of current lap t,No,True,True,Current track position at end of lap t; safe.
+LapTime (s),Numerical,End of current lap t,No,True,True,Completed lap t duration; safe at end of lap t.
+LapTime_Delta,Numerical,End of current lap t,No (corr=-0.0049),True,True,Lap-time delta computed from completed/prior laps; safe at end of lap t.
+Cumulative_Degradation,Numerical,End of current lap t,No (corr=-0.1674),True,True,Cumulative degradation up to lap t; safe at end of lap t.
+Position_Change,Numerical,End of current lap t,No (corr=0.0462),True,True,Position delta up to lap t; safe at end of lap t.
+RaceProgress,Numerical,Potentially post-hoc denominator,Potential/uncertain,False,True,LapNumber/RaceProgress varies within-race (mean 82.5 unique vals/race); excluded in Set A.

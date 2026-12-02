@@ -1,0 +1,195 @@
+{
+  "submission_number": 6,
+  "model_name": "CatBoostClassifier (Optimized)",
+  "baseline_model": "Submission 01 CatBoostClassifier",
+  "baseline_validation_roc_auc": 0.946936397272574,
+  "optimized_validation_roc_auc": 0.9493438462250813,
+  "validation_roc_auc": 0.9493438462250813,
+  "improvement_in_roc_auc": 0.0024074489525073295,
+  "best_parameters": {
+    "iterations": 1199,
+    "depth": 9,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 7.0,
+    "random_strength": 1.0,
+    "border_count": 128,
+    "loss_function": "Logloss",
+    "eval_metric": "AUC",
+    "random_seed": 42,
+    "allow_writing_files": false,
+    "task_type": "CPU",
+    "verbose": 400,
+    "selected_config_id": "Trial_3_iter1200_d9_lr05_reg7",
+    "search_max_iterations": 1200,
+    "early_stopping_rounds_validation": 50
+  },
+  "all_tested_configurations": [
+    {
+      "config_id": "Trial_1_iter1200_d8_lr05_reg3",
+      "iterations_max": 1200,
+      "depth": 8,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3,
+      "random_strength": 1.0,
+      "border_count": 128,
+      "best_iteration": 1198,
+      "actual_tree_count": 1199,
+      "validation_roc_auc": 0.9488714448921223,
+      "delta_vs_baseline": 0.0019350476195483246,
+      "training_time_seconds": 628.52
+    },
+    {
+      "config_id": "Trial_2_iter1600_d8_lr03_reg5",
+      "iterations_max": 1600,
+      "depth": 8,
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 5,
+      "random_strength": 0.5,
+      "border_count": 128,
+      "best_iteration": 1598,
+      "actual_tree_count": 1599,
+      "validation_roc_auc": 0.9484608367742047,
+      "delta_vs_baseline": 0.0015244395016307255,
+      "training_time_seconds": 1021.29
+    },
+    {
+      "config_id": "Trial_3_iter1200_d9_lr05_reg7",
+      "iterations_max": 1200,
+      "depth": 9,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 7,
+      "random_strength": 1.0,
+      "border_count": 128,
+      "best_iteration": 1198,
+      "actual_tree_count": 1199,
+      "validation_roc_auc": 0.9493438462250813,
+      "delta_vs_baseline": 0.0024074489525073295,
+      "training_time_seconds": 475.29
+    },
+    {
+      "config_id": "Trial_4_iter800_d7_lr05_reg5",
+      "iterations_max": 800,
+      "depth": 7,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 5,
+      "random_strength": 2.0,
+      "border_count": 64,
+      "best_iteration": 799,
+      "actual_tree_count": 800,
+      "validation_roc_auc": 0.9466577458475428,
+      "delta_vs_baseline": -0.00027865142503114004,
+      "training_time_seconds": 164.69
+    },
+    {
+      "config_id": "Trial_5_iter1600_d6_lr02_reg9",
+      "iterations_max": 1600,
+      "depth": 6,
+      "learning_rate": 0.02,
+      "l2_leaf_reg": 9,
+      "random_strength": 0.5,
+      "border_count": 64,
+      "best_iteration": 1599,
+      "actual_tree_count": 1600,
+      "validation_roc_auc": 0.9445269124860565,
+      "delta_vs_baseline": -0.0024094847865174795,
+      "training_time_seconds": 283.41
+    }
+  ],
+  "numerical_features": [
+    "Year",
+    "PitStop",
+    "LapNumber",
+    "Stint",
+    "TyreLife",
+    "Position",
+    "LapTime (s)",
+    "LapTime_Delta",
+    "Cumulative_Degradation",
+    "RaceProgress",
+    "Position_Change"
+  ],
+  "categorical_features": [
+    "Driver",
+    "Compound",
+    "Race"
+  ],
+  "training_rows": 351312,
+  "validation_rows": 87828,
+  "final_training_rows": 439140,
+  "validation_strategy": "Stratified random 80/20 split, random_state=42",
+  "accuracy": 0.8997358473379787,
+  "precision": 0.758466491772001,
+  "recall": 0.7279125658045319,
+  "f1_score": 0.7428754963793506,
+  "decision_threshold_for_label_metrics": 0.5,
+  "best_iteration": 1198,
+  "actual_tree_count": 1199,
+  "validation_fit_seconds": 475.29,
+  "final_fit_seconds": 351.42,
+  "training_time": {
+    "best_config_validation_seconds": 475.29,
+    "total_hpo_search_seconds": 2573.2,
+    "final_full_dataset_seconds": 351.42
+  },
+  "training_date": "2026-12-02T11:32:41",
+  "submission_file": "submissions/submission_06.csv",
+  "model_file": "models/catboost_optimized_submission_06.cbm",
+  "top_features": [
+    {
+      "feature": "Year",
+      "importance": 37.40396938770162
+    },
+    {
+      "feature": "Stint",
+      "importance": 9.252412645642242
+    },
+    {
+      "feature": "TyreLife",
+      "importance": 9.156369434107056
+    },
+    {
+      "feature": "LapTime_Delta",
+      "importance": 6.73347764148998
+    },
+    {
+      "feature": "Race",
+      "importance": 5.593386029728563
+    },
+    {
+      "feature": "RaceProgress",
+      "importance": 4.918176575372732
+    },
+    {
+      "feature": "Compound",
+      "importance": 4.516449261642929
+    },
+    {
+      "feature": "Cumulative_Degradation",
+      "importance": 4.032637620320458
+    },
+    {
+      "feature": "LapTime (s)",
+      "importance": 3.7726412610904574
+    },
+    {
+      "feature": "Driver",
+      "importance": 3.7318613658927227
+    },
+    {
+      "feature": "Position",
+      "importance": 3.403003920377984
+    },
+    {
+      "feature": "LapNumber",
+      "importance": 3.273894367413842
+    },
+    {
+      "feature": "Position_Change",
+      "importance": 3.0227673051156687
+    },
+    {
+      "feature": "PitStop",
+      "importance": 1.1889531841036243
+    }
+  ]
+}
